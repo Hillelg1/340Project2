@@ -11,7 +11,43 @@ public class Main {
 
     public static int OPT(int[] testCase){
         int count = 0;
+        int[] pageTable = new int[3];
+        for(int i = 0; i<testCase.length;i++){
+            boolean inTable = false;
+            for(int j = 0; j<3;j++) {
+                if (pageTable[j] == testCase[i]) {
+                    inTable = true;
+                    break;
+                }
+            }
+                if(inTable)continue;
+                count++;
+                int candidateSeen = searchNextAppearence(testCase,i,testCase[i]);
+                if (candidateSeen == -1)continue;
+                int firstPageNextSeen = searchNextAppearence(testCase, i, pageTable[0]);
+                if(firstPageNextSeen == -1){
+                    pageTable[0] = testCase[i];
+                    continue;
+                }
+                int secondPageNextSeen = searchNextAppearence(testCase, i, pageTable[1]);
+                if(secondPageNextSeen == -1){
+                    pageTable[1] = testCase[i];
+                    continue;
+                }
+                int thirdPageNextSeen = searchNextAppearence(testCase, i, pageTable[2]);
+                if(thirdPageNextSeen == -1){
+                    pageTable[2] = testCase[i];
+                    continue;
+                }
+                if(firstPageNextSeen > secondPageNextSeen && firstPageNextSeen > thirdPageNextSeen){
+                    pageTable[0] = testCase[i];
 
+                }
+                else if(secondPageNextSeen > thirdPageNextSeen){
+                    pageTable[1] = testCase[i];
+                }
+                else pageTable[2] = testCase[i];
+        }
 
         return count;
     }
